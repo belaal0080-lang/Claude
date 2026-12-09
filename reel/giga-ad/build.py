@@ -41,23 +41,24 @@ GRADE = ("eq=contrast=1.05:saturation=1.12:gamma=0.99,"
 
 # shot list: (cut time, source, source in-point, push-in end zoom)
 # cuts land on words so picture changes with the voice
+# in-points chosen inside single source scenes (scdet): no stray frames of other scenes/people at the edges
 S = [
-    (0.0,             FB3, 0.15, 1.10),  # aerial: Giga Mall + the extension tower
-    (m(1, "best"),    I178, 1.0, 1.07),  # "to location bhi behtareen" - golden street view of Giga Mall
-    (starts[2],       FB2, 19.0, 1.06),  # "paish hai Giga Mall Extension" - 3D render of the finished tower
-    (m(2, "biggest"), AQ3, 4.3, 1.08),   # "jarwan shehron ka sab se bara" - drone, blue sky, cranes
-    (starts[3],       FB2, 15.1, 1.06),  # "DHA, GT Road" - aerial road + mall
-    (m(3, "prime"),   I178, 4.4, 1.06),  # "prime location" - street level, Giga Mall frontage
-    (m(3, "build"),   FB3, 6.05, 1.10),  # "aur tameer" - glass facade going up
-    (m(3, "tezi"),    FB3, 9.1, 1.08),   # "tezi se" - worker cutting
-    (m(3, "jari"),    FB3, 11.05, 1.08), # "jari hai" - tiling
-    (starts[4],       I176, 0.4, 1.07),  # "ab apni dukaan book" - tower from the street
-    (m(4, "pct"),     FB3, 14.95, 1.10, 0.8),  # "sirf 25% down payment" - empty floor plate (your shop)
-    (m(4, "easy"),    AQ2, 0.2, 1.08),   # "baqi asaan aqsaat" - drone over the tower
-    (starts[5],       FB2, 12.0, 1.06),  # floors list - close aerial of the tower
-    (m(5, "limited"), AQ1, 2.2, 1.10),   # "sirf chand dukanein baqi" - top slab, cranes
-    (starts[6],       FB2, 4.9, 1.08),   # "der na karein, aaj hi rabta" - hero drone
-    (m(6, "end"),     None, 0, 1.0),     # end card ("Enova Properties")
+    (0.0,             FB3, 0.02, 1.10, 0.70),  # aerial: Giga Mall + the extension tower (scene 0-1.63)
+    (m(1, "best"),    I178, 1.0, 1.07),        # "to location bhi behtareen" - golden street view of Giga Mall
+    (starts[2],       FB2, 19.12, 1.06),       # "paish hai Giga Mall Extension" - 3D render (19.05-21.96)
+    (m(2, "biggest"), AQ3, 5.57, 1.08, 0.64),  # "jarwan shehron ka sab se bara" - drone, blue sky (5.53-7.5)
+    (starts[3],       FB2, 15.0, 1.06),        # "DHA, GT Road" - aerial road + mall (14.88-19.05)
+    (m(3, "prime"),   I178, 4.4, 1.06),        # "prime location" - street level, Giga Mall frontage
+    (m(3, "build"),   FB3, 6.05, 1.10),        # "aur tameer" - glass facade (5.57-9.18)
+    (m(3, "tezi"),    FB3, 9.25, 1.08),        # "tezi se" - worker cutting (9.18-10.33)
+    (m(3, "jari"),    FB3, 11.18, 1.08),       # "jari hai" - tiling (11.11-14.08)
+    (starts[4],       I176, 0.4, 1.07),        # "ab apni dukaan book" - tower from the street
+    (m(4, "pct"),     FB3, 15.40, 1.10, 0.62), # "sirf 25% down payment" - empty floor plate (15.12-16.92)
+    (m(4, "easy"),    AQ2, 0.0, 1.08, 0.64),   # "baqi asaan aqsaat" - drone over the tower (0-1.23)
+    (starts[5],       FB2, 11.86, 1.06),       # floors list - close aerial of the tower (11.81-14.88)
+    (m(5, "limited"), AQ1, 2.16, 1.10),        # "sirf chand dukanein baqi" - crane tower (2.1-6.53)
+    (starts[6],       AQ1, 6.58, 1.08, 0.88),  # "der na karein, aaj hi rabta" - top slab, workers (6.53-9.13)
+    (m(6, "end"),     None, 0, 1.0),           # end card ("Enova Properties")
 ]
 TOTAL = round(round((voice_end + END_HOLD) * FPS) / FPS, 4)
 
