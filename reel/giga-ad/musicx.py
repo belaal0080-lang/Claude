@@ -69,12 +69,7 @@ t0 = 0.0
 n = int((TOTAL + 1.5) * SR)
 drums, low, harm = np.zeros(n), np.zeros(n), np.zeros(n)
 chords = [(65.41, [261.6, 329.6, 392.0]), (49.0, [246.9, 293.7, 392.0]), (55.0, [220.0, 261.6, 329.6]), (43.65, [220.0, 261.6, 349.2])]
-if R == "":
-    lift = (E["pct"] - bar, E["limited"])
-elif R == "B":
-    lift = (E["pct"] - bar, E["mehdood"])
-else:
-    lift = (0, TOTAL)
+lift = (E["lift0"], E["lift1"]) if "lift0" in E else (0, TOTAL)   # fuller groove section
 end_start = E["end"]
 music_end = TOTAL - 0.15
 k = 0; t = t0

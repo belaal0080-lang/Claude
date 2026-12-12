@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, Easing} from 'remotion';
 import tl from './timeline_B.json';
-import {C, PHONE, Stack, Chip, Flash, Percent, EndCard, LocationCard, useFonts, clamp, display, shadow} from './kit';
+import {C, PHONE, Stack, Chip, Flash, FloorTag, EndCard, LocationCard, useFonts, clamp, display, shadow} from './kit';
 
 // Reel 2: warm walkthrough (female voice), built on the client's own clip
 const FPS = tl.fps;
@@ -24,8 +24,8 @@ const Soft: React.FC<{text: string; top: number}> = ({text, top}) => {
 const sfx: {file: string; at: number; vol: number}[] = [];
 const add = (file: string, at: number, vol = 0.5) => sfx.push({file, at, vol});
 add('whoosh.wav', 0, 0.18);
-add('subhit.wav', E.pct, 0.28);
-['saath', 'booking', 'mehdood'].forEach((k) => add('tick.wav', E[k] + 1 / FPS, 0.06));
+['giga', 'gt', 'units', 'call'].forEach((k) => add('tick.wav', E[k] + 1 / FPS, 0.05));
+['lg', 'gf', 'mid'].forEach((k) => add('pop.wav', E[k], 0.07));
 add('whoosh.wav', E.end - 0.12, 0.25);
 
 export const ReelB: React.FC<{withMusic: boolean}> = ({withMusic}) => {
@@ -33,9 +33,9 @@ export const ReelB: React.FC<{withMusic: boolean}> = ({withMusic}) => {
   const musicVolume = (frame: number) => {
     const t = frame / FPS;
     const r = (a: number, b: number, v0: number, v1: number) => interpolate(t, [a, b], [v0, v1], clamp);
-    if (t < 0.4) return r(0, 0.4, 0.35, 0.12);
-    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.4, 0.12, 0.65);
-    return 0.12;
+    if (t < 0.4) return r(0, 0.4, 0.3, 0.085);
+    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.4, 0.085, 0.6);
+    return 0.085;   // music sits low under the voice
   };
   const seq = (k: string, until: string, el: React.ReactNode, layout: 'none' | undefined = 'none') => (
     <Sequence key={k} from={f(E[k])} durationInFrames={f(E[until]) - f(E[k])} layout={layout}>{el}</Sequence>
@@ -45,15 +45,17 @@ export const ReelB: React.FC<{withMusic: boolean}> = ({withMusic}) => {
       <OffthreadVideo src={staticFile('base_B.mp4')} muted />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(12,12,12,.4) 0%, rgba(12,12,12,0) 25%, rgba(12,12,12,0) 75%, rgba(12,12,12,.25) 100%)'}} />
 
-      {seq('look', 'giga', <Soft text="zara dekhein..." top={520} />)}
-      {seq('giga', 'saath', <Stack con="yeh hai" word="Giga Mall" mod="Extension" top={480} />)}
-      {seq('saath', 'ronaq', <Stack con="Giga Mall ke" word="Saath" mod="GT Road par" top={480} />)}
-      {seq('ronaq', 'socho', <Stack con="jahan" word="Ronaq" mod="kabhi kam nahi" top={480} />)}
-      {seq('socho', 'dukaan', <Soft text="ab sochein..." top={520} />)}
-      {seq('dukaan', 'booking', <Stack con="aap ki apni" word="Dukaan" mod="yahan" top={480} />)}
-      {seq('pct', 'baqi', <Percent />, undefined)}
-      {seq('baqi', 'mehdood', <Stack con="baqi" word="Easy" mod="installments" top={480} />)}
-      {seq('mehdood', 'end', <Stack con="dukanein" word="Limited" mod="aaj hi call karein" top={480} />)}
+      {seq('hum', 'comm', <Soft text="hum aap ke liye laaye hain..." top={500} />)}
+      {seq('comm', 'giga', <Stack con="commercial investment ki" word="Behtareen" mod="opportunity" top={480} />)}
+      {seq('giga', 'dha', <Stack con="yeh hai" word="Giga Mall" mod="Extension" top={480} />)}
+      {seq('dha', 'gt', <Stack con="DHA Phase 2 ki" word="Best" mod="location" top={480} />)}
+      {seq('gt', 'units', <Stack con="bilkul" word="GT Road" mod="ke upar" top={480} />)}
+      {seq('units', 'lg', <Stack con="hamare paas" word="Limited" mod="commercial units" top={480} />)}
+      {([['LG Floor', 'lg', 820], ['Ground Floor', 'gf', 660], ['Middle Ground', 'mid', 500]] as const).map(([label, k, bottom]) => (
+        <Sequence key={k} from={f(E[k])} durationInFrames={f(E.book) - f(E[k])} layout="none"><FloorTag label={label} bottom={bottom} /></Sequence>
+      ))}
+      {seq('book', 'call', <Soft text="apna unit book karane ke liye..." top={500} />)}
+      {seq('call', 'end', <Stack con="aaj hi" word="Rabta" mod="karein" top={480} />)}
 
       {/* location card over every shot of the client's clip (hides the erased old text) */}
       {tl.u1.map(([a, b], i) => (
@@ -62,7 +64,7 @@ export const ReelB: React.FC<{withMusic: boolean}> = ({withMusic}) => {
 
       {tl.cuts.slice(1, -1).map((c) => <Sequence key={c} from={f(c)} durationInFrames={4}><Flash color="#ffffff" /></Sequence>)}
       <Sequence durationInFrames={f(E.end)} layout="none"><Chip /></Sequence>
-      <Sequence from={f(E.end)}><EndCard headline="Apni dukaan, apna future" /></Sequence>
+      <Sequence from={f(E.end)}><EndCard headline="Apna unit, apna future" tags={['Limited units', 'DHA-2 · GT Road']} /></Sequence>
 
       <Audio src={staticFile('voice_B.wav')} />
       {withMusic ? <Audio src={staticFile('music_B.wav')} volume={musicVolume} /> : null}
