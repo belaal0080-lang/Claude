@@ -29,7 +29,7 @@ FB2, FB3 = G + "fb/fb2_v.mp4", G + "fb/fb3_v.mp4"
 AQ1, AQ2, AQ3 = G + "raw/aq1.mov", G + "raw/aq2.mov", G + "raw/aq3.mov"
 I176, I178 = G + "raw/IMG_0176.mov", G + "raw/IMG_0178.mov"
 CROP = {  # remove watermarks/logos at the top of third-party clips, keep 9:16
-    "fb": "crop=946:1682:67:222",
+    "fb": "crop=920:1636:80:270",
     "aq": "crop=590:1050:65:230",
     "hlg": None,
 }
