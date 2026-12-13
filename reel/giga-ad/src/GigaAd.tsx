@@ -14,7 +14,7 @@ add('subhit.wav', 0, 0.45);
 add('whoosh.wav', 0, 0.25);
 ['comm', 'opp', 'dha', 'units', 'book', 'call'].forEach((k) => add('tick.wav', E[k] + 1 / FPS, 0.05));
 add('whoosh.wav', E.giga - 0.1, 0.2);
-['lg', 'gf', 'mid'].forEach((k) => add('pop.wav', E[k], 0.08));
+['gf', 'lg', 'mid'].forEach((k) => add('pop.wav', E[k], 0.08));
 add('whoosh.wav', E.end - 0.12, 0.25);
 
 export const GigaAd: React.FC<{withMusic: boolean}> = ({withMusic}) => {
@@ -42,12 +42,12 @@ export const GigaAd: React.FC<{withMusic: boolean}> = ({withMusic}) => {
       {cap('opp', 'giga', 'ki', 'Behtareen', 'opportunity')}
       {cap('giga', 'dha', 'pesh hai', 'Giga Mall', 'Extension')}
       {cap('dha', 'units', 'DHA Phase 2 · GT Road', 'Best', 'location', 300)}
-      {cap('units', 'lg', 'hamare paas', 'Limited', 'commercial units')}
+      {cap('units', 'gf', 'hamare paas', 'Limited', 'commercial units')}
       {cap('book', 'call', 'apna unit', 'Book', 'karayein')}
       {cap('call', 'end', 'aaj hi rabta karein', 'Call', 'eNova Properties', 420)}
 
       <Sequence from={f(E.dha) + 6} durationInFrames={f(E.units) - f(E.dha) - 6} layout="none"><MapPin x={130} y={1080} label="GT Road" /></Sequence>
-      {([['LG Floor', '', 'lg', 820], ['Ground Floor', '', 'gf', 660], ['Middle Ground', '', 'mid', 500]] as const).map(([label, sub, k, bottom]) => (
+      {([['Ground Floor', '', 'gf', 820], ['LG Floor', '', 'lg', 660], ['Middle Ground', '', 'mid', 500]] as const).map(([label, sub, k, bottom]) => (
         <Sequence key={k} from={f(E[k])} durationInFrames={f(E.book) - f(E[k])} layout="none"><FloorTag label={label} sub={sub} bottom={bottom} /></Sequence>
       ))}
       <Sequence from={f(E.call) + 4} durationInFrames={f(E.end) - f(E.call) - 4} layout="none"><NumberCard /></Sequence>

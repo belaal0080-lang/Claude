@@ -2,7 +2,8 @@
 
 usage: python3 buildv.py A|B|C        (A = reel 1, B = reel 2 walkthrough, C = reel 3 15s hook)
 
-Voice notes (enhanced by enhance.sh into notes/n*_e.wav):
+Voice notes (n1-n3 enhanced by enhance.sh, n4 by enhance_pro.py, into notes/n*_e.wav):
+  n4  23s  one-take full read with more energy (reel 1)
   n1  26s  full script: intro, Giga Mall Extension, DHA Phase 2 / GT Road, limited units, floors, call to action
   n2  20s  second take of the intro .. floors (no call to action)
   n3   8s  call to action only
@@ -41,13 +42,12 @@ SAFE = {
 }
 
 SPEC = {
-    # reel 1: second take (n2) + call-to-action take (n3)
+    # reel 1: the client's one-take full read (n4, enhanced with enhance_pro.py); trailing "thank you" left out
     "A": dict(out="", lead=0.45, endHold=3.0,
-        voice=[("n2", 0.55, 4.45, 0.18), ("n2", 5.15, 7.10, 0.25), ("n2", 8.08, 11.85, 0.22),
-               ("n2", 12.27, 13.38, 0.15), ("n2", 13.80, 19.15, 0.45), ("n3", 0.68, 7.35, 0)],
-        marks=dict(hum=("n2", 0.65), comm=("n2", 1.80), opp=("n2", 3.00), giga=("n2", 5.25), dha=("n2", 8.16),
-                   units=("n2", 12.35), lim=("n2", 13.86), lg=("n2", 16.22), gf=("n2", 16.50), mid=("n2", 18.12),
-                   book=("n3", 0.75), call=("n3", 2.30)),
+        voice=[("n4", 0.62, 21.50, 0)],
+        marks=dict(hum=("n4", 0.72), comm=("n4", 1.67), opp=("n4", 2.89), giga=("n4", 4.15), dha=("n4", 6.47),
+                   units=("n4", 9.65), lim=("n4", 10.51), gf=("n4", 11.83), lg=("n4", 12.49), mid=("n4", 13.27),
+                   book=("n4", 15.09), call=("n4", 16.85)),
         lift=("dha", "book"),
         shots=[  # (mark or reel time, src, in, zoom, speed)
             ("hum",  FB3, 0.02, 1.12, 0.7),   # aerial, mall and city
@@ -55,10 +55,9 @@ SPEC = {
             ("opp",  FB2, 19.12, 1.06, 1.0),  # tower render
             ("giga", AQ3, 5.57, 1.08, 0.64),  # drone, blue sky
             ("dha",  FB2, 15.0, 1.06, 1.0),   # GT Road from the air
-            ("+1.9", FB3, 1.75, 1.08, 1.0),   # towers rising
-            ("units", I176, 0.4, 1.06, 1.0),  # facade
-            ("lim",  FB2, 11.86, 1.06, 1.0),  # tower with crane
-            ("lg",   FB3, 15.40, 1.10, 0.62), # empty shop floor
+            ("+1.6", FB3, 1.75, 1.08, 1.0),   # towers rising
+            ("units", FB2, 11.86, 1.06, 1.0), # tower with crane
+            ("gf",   FB3, 15.40, 1.10, 0.62), # empty shop floor
             ("mid",  FB3, 5.65, 1.06, 1.0),   # glass and interior
             ("book", AQ1, 2.16, 1.08, 1.0),
             ("call", AQ1, 6.58, 1.08, 0.88),
