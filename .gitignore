@@ -1,1 +1,3 @@
 reel/out/
+__pycache__/
+*.pyc
