@@ -22,8 +22,10 @@ metadata:
 >   flat copy). To check the result, export a PNG/JPG and look at it with the Read tool.
 > - **Where it is installed.** PhotoCraft 0.24.6 was installed at `~/.local/bin/photocraft-cli` (from the
 >   github.com/storytold/photocraft release, checked against its `SHA256SUMS.txt`). A cloud container does not keep
->   it when it is reset. If `photocraft-cli --version` fails, tell the user it needs installing again and ask
->   before downloading or installing anything.
+>   it when it is reset, so the setup script of the user's "Claude repo (image sources)" cloud environment
+>   reinstalls it (pinned version and SHA-256) when a fresh container starts. If `photocraft-cli --version` fails,
+>   the session is on another environment or that script failed: tell the user, and ask before downloading or
+>   installing anything yourself.
 > - The command reference in `references/commands.md` was generated for 0.20.1; `photocraft-cli commands --filter
 >   <word>` lists the installed version's commands and params (1040 in 0.24.6).
 > - Tested here: gradient fill layer, type with a drop shadow, content-aware fill, curves and levels adjustment
