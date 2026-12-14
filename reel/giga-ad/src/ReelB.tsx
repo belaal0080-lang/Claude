@@ -33,9 +33,9 @@ export const ReelB: React.FC<{withMusic: boolean}> = ({withMusic}) => {
   const musicVolume = (frame: number) => {
     const t = frame / FPS;
     const r = (a: number, b: number, v0: number, v1: number) => interpolate(t, [a, b], [v0, v1], clamp);
-    if (t < 0.4) return r(0, 0.4, 0.3, 0.085);
-    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.4, 0.085, 0.6);
-    return 0.085;   // music sits low under the voice
+    if (t < 0.4) return r(0, 0.4, 0.45, 0.16);
+    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.4, 0.16, 0.8);
+    return 0.16;   // music under the voice (raised on request)
   };
   const seq = (k: string, until: string, el: React.ReactNode, layout: 'none' | undefined = 'none') => (
     <Sequence key={k} from={f(E[k])} durationInFrames={f(E[until]) - f(E[k])} layout={layout}>{el}</Sequence>

@@ -22,9 +22,9 @@ export const GigaAd: React.FC<{withMusic: boolean}> = ({withMusic}) => {
   const musicVolume = (frame: number) => {
     const t = frame / FPS;
     const r = (a: number, b: number, v0: number, v1: number) => interpolate(t, [a, b], [v0, v1], clamp);
-    const UNDER = 0.085;   // music sits low under the voice
-    if (t < 0.5) return r(0, 0.5, 0.45, UNDER);
-    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.4, UNDER, 0.7);
+    const UNDER = 0.17;   // music under the voice (raised on request)
+    if (t < 0.5) return r(0, 0.5, 0.6, UNDER);
+    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.4, UNDER, 0.85);
     return UNDER;
   };
   const cap = (k: string, until: string, con: string, word: string, mod: string, top = 560) => (
