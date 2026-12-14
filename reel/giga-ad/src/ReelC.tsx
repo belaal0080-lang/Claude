@@ -51,8 +51,8 @@ export const ReelC: React.FC<{withMusic: boolean}> = ({withMusic}) => {
   const musicVolume = (frame: number) => {
     const t = frame / FPS;
     const r = (a: number, b: number, v0: number, v1: number) => interpolate(t, [a, b], [v0, v1], clamp);
-    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.3, 0.18, 0.85);
-    return 0.18;   // music under the voice (raised on request)
+    if (t >= tl.voiceEnd - 0.1) return r(tl.voiceEnd - 0.1, tl.voiceEnd + 0.3, 0.34, 1.0);
+    return 0.34;   // music under the voice (raised on request)
   };
   const seq = (k: string, until: string, el: React.ReactNode, layout: 'none' | undefined = undefined) => (
     <Sequence key={k} from={f(E[k])} durationInFrames={f(E[until]) - f(E[k])} layout={layout}>{el}</Sequence>
