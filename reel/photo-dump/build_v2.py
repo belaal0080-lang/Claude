@@ -9,7 +9,7 @@ W, H, FPS = 1080, 1920, 24
 FW, FH = 1080, 720                       # the 3:2 picture area
 FY = (H - FH) // 2
 SRC_SCALE = 3                            # photos kept at 3x frame res for the zoom
-MUSIC_IN = 66.208                        # 2 beats before the reference's section, so the video ends with the song
+MUSIC_IN = 0.16                           # first reference reel's section of the song (its opening)
 R = 0.27                                 # each photo sits at 27% inside the next one
 # photo id, vertical crop centre (0-1) for tall photos / horizontal for wide ones, inset spot (x,y) in that photo
 PHOTOS = [
@@ -20,8 +20,8 @@ PHOTOS = [
  ("6706", .66, (.08,.08)), ("6890", .56, (.64,.08)),
 ]
 HALF = 0.946                              # one photo per beat (was half-beat)
-T0 = 0.488                                # first pull-back on the first beat
-END = 18.07                               # song's natural ending
+T0 = 0.284                                # first beat; last photo then lands on the drum lift at 16.37
+END = 18.2                                # hold the last photo after the drums come in, then fade
 
 def grade(a):                             # film-scan: teal/green cast, faded blacks, muted colour
     a = a.astype(np.float32) / 255
@@ -88,7 +88,7 @@ def render(k, c):
 ff = subprocess.Popen(["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}",
     "-r",str(FPS),"-i","-","-ss",str(MUSIC_IN),"-t",f"{END:.3f}","-i",MUSIC,
     "-vf","gblur=sigma=0.45,noise=alls=9:allf=t,vignette=PI/5,format=yuv420p",
-    "-af",f"afade=t=out:st={END-0.4:.3f}:d=0.4,loudnorm=I=-14:TP=-1.5:LRA=11","-ar","48000",
+    "-af",f"afade=t=out:st={END-0.7:.3f}:d=0.7,loudnorm=I=-14:TP=-1.5:LRA=11","-ar","48000",
     "-c:v","libx264","-preset","slow","-b:v","10M","-maxrate","12M","-bufsize","20M",
     "-c:a","aac","-b:a","256k","-shortest","-movflags","+faststart",OUT], stdin=subprocess.PIPE)
 nfr = int(round(END * FPS))
