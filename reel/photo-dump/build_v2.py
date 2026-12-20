@@ -9,7 +9,7 @@ W, H, FPS = 1080, 1920, 24
 FW, FH = 1080, 720                       # the 3:2 picture area
 FY = (H - FH) // 2
 SRC_SCALE = 3                            # photos kept at 3x frame res for the zoom
-MUSIC_IN = 68.10                         # same section of the song the reference uses
+MUSIC_IN = 66.208                        # 2 beats before the reference's section, so the video ends with the song
 R = 0.27                                 # each photo sits at 27% inside the next one
 # photo id, vertical crop centre (0-1) for tall photos / horizontal for wide ones, inset spot (x,y) in that photo
 PHOTOS = [
@@ -19,9 +19,9 @@ PHOTOS = [
  ("4574", .50, (.62,.10)), ("4946", .60, (.10,.06)), ("5185", .50, (.64,.06)), ("5981", .58, (.38,.06)),
  ("6706", .66, (.08,.08)), ("6890", .56, (.64,.08)),
 ]
-HALF = 0.473
-T0 = 0.489                                # first pull-back on the onset at 0.49
-END = T0 + (len(PHOTOS) - 1) * HALF + 0.95
+HALF = 0.946                              # one photo per beat (was half-beat)
+T0 = 0.488                                # first pull-back on the first beat
+END = 18.07                               # song's natural ending
 
 def grade(a):                             # film-scan: teal/green cast, faded blacks, muted colour
     a = a.astype(np.float32) / 255
